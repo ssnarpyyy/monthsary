@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Monthsary, April 💜</title>
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; margin:0; padding:0; }
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg, #b57edc, #6a0dad);
+  overflow:hidden;
+}
+.card {
+  background: rgba(247,233,255,0.85);
+  backdrop-filter: blur(6px);
+  padding: 30px;
+  border-radius: 25px;
+  width: 360px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  position: relative;
+  z-index: 2;
+}
+h1 { margin-bottom: 5px; color: #4b145f; }
+.subtitle { font-size: 0.95rem; margin-bottom: 60px; color:#4b145f; }
+.cake { margin:50px auto 20px; width:220px; position: relative; z-index:3; }
+.cake-layer {
+  height:50px;
+  border-radius: 20px;
+  border: 4px solid #9b59b6;
+  margin-bottom:0px;
+  position: relative;
+  overflow: hidden;
+}
+.cake-layer:nth-child(1) { background: linear-gradient(to bottom,#f3ddff,#e1baff); }
+.cake-layer:nth-child(2) { background: linear-gradient(to bottom,#e0b3ff,#c281ff); }
+.cake-layer:nth-child(3) { background: linear-gradient(to bottom,#d6a8ff,#b57edc); }
+/* Sprinkles only on top layer */
+.cake-layer:nth-child(1)::before {
+  content:'';
+  position:absolute;
+  inset:5px;
+  background:
+    radial-gradient(circle, #ff6fd8 20%, transparent 21%),
+    radial-gradient(circle, #ffd93d 20%, transparent 21%),
+    radial-gradient(circle, #6ee7ff 20%, transparent 21%),
+    radial-gradient(circle, #baffc9 20%, transparent 21%);
+  background-size:18px 18px;
+  opacity:0.8;
+}
+.cake-layer:nth-child(2)::before,
+.cake-layer:nth-child(3)::before { content:''; background:none; }
+/* Glaze on top layer */
+.cake-layer:nth-child(1)::after {
+  content:'';
+  position:absolute;
+  top:0; left:0; width:100%; height:20px;
+  background: linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0));
+  border-radius: 20px 20px 0 0;
+}
+.candles {
+  position:absolute;
+  top:-45px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex; gap:22px; z-index:4;
+}
+.candle {
+  width:16px; height:42px;
+  background: repeating-linear-gradient(45deg,#fff,#fff 6px,#d6a8ff 6px,#d6a8ff 12px);
+  border-radius:6px;
+  cursor:pointer;
+  border:2px solid #b57edc;
+  position: relative;
+  transition: height 0.6s ease;
+}
+.candle::before {
+  content:''; position:absolute; top:-14px; left:50%;
+  transform:translateX(-50%);
+  width:12px; height:12px; background:gold;
+  border-radius:50%; box-shadow:0 0 10px gold;
+  animation: flicker 1s infinite;
+}
+.candle.lit { height:10px; }
+.candle.lit::before { display:none; }
+@keyframes flicker {0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.2);}}
+.message-container { display:none; margin-top:20px; position: relative; z-index: 3; }
+.message-envelope {
+  background: #fff;
+  border: 2px solid #b57edc;
+  border-radius: 15px;
+  padding: 15px 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  position: relative;
+  margin-top: 20px;
+}
+.message-envelope::before {
+  content:'';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 30px;
+  height: 30px;
+  background: #fff;
+  border-left: 2px solid #b57edc;
+  border-top: 2px solid #b57edc;
+  border-radius: 2px;
+  z-index: 0;
+}
+.message { color:#4b145f; font-size:0.95rem; margin:0; position: relative; z-index:1; word-wrap: break-word; }
+#replay { display:none; margin-top:10px; padding:10px 18px; border-radius:20px; border:none; background:#8e44ad; color:white; cursor:pointer; }
+.heart { position:fixed; font-size:20px; pointer-events:none; z-index:1; }
+.sparkle { position:fixed; inset:0; pointer-events:none;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.4), transparent 30%),
+    radial-gradient(circle at 80% 40%, rgba(255,255,255,.35), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,.3), transparent 40%);
+  animation: twinkle 3s infinite; z-index:0;
+}
+@keyframes twinkle {0%,100%{opacity:.6}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="sparkle"></div>
+<div class="card">
+  <h1>Happy Monthsary! 💜</h1>
+  <p class="subtitle">For my bebe april</p>
+  <div class="cake">
+    <div class="candles">
+      <div class="candle" data-msg="Every month with you feels sweeter "></div>
+      <div class="candle" data-msg="Thank you for being my safe place"></div>
+      <div class="candle" data-msg="I choose you, always "></div>
+    </div>
+    <div class="cake-layer"></div>
+    <div class="cake-layer"></div>
+    <div class="cake-layer"></div>
+  </div>
+  <div class="message-container" id="messageContainer">
+    <div class="message-envelope">
+      <p class="message" id="message"></p>
+    </div>
+    <button id="replay">Replay the Love 💜</button>
+  </div>
+</div>
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b6b16b1b7.mp3" type="audio/mpeg">
+</audio>
+<script>
+const candles=document.querySelectorAll('.candle');
+const messageContainer=document.getElementById('messageContainer');
+const message=document.getElementById('message');
+const replay=document.getElementById('replay');
+const music=document.getElementById('bgMusic');
+let clicked=0;
+const finalLetter="Love,\n\nEvery day with you is a blessing. Thank you for your patience, and your smile. I Love You always. 💜";
+document.body.addEventListener('click',()=>music.play(),{once:true});
+function typeWriter(text){message.innerHTML='';let i=0;const timer=setInterval(()=>{message.innerHTML+=text[i]==='\n'?'<br>':text[i];i++;if(i>=text.length) clearInterval(timer);},40);}
+function hearts(count){const centerX=window.innerWidth/2;const centerY=window.innerHeight/2;for(let i=0;i<count;i++){const h=document.createElement('div');h.className='heart';h.textContent='💜';h.style.left=centerX+'px';h.style.top=centerY+'px';h.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(Math.random()*2*Math.PI)*(Math.random()*300+100)}px,${Math.sin(Math.random()*2*Math.PI)*(Math.random()*300+100)}px) scale(1.6)`,opacity:0}],{duration:2000+Math.random()*1000,easing:'ease-out'});document.body.appendChild(h);setTimeout(()=>h.remove(),3500);}}
+candles.forEach(candle=>{candle.addEventListener('click',()=>{if(candle.classList.contains('lit')) return;candle.classList.add('lit');clicked++;messageContainer.style.display='block';message.textContent=candle.dataset.msg;if(clicked===3){setTimeout(()=>{document.body.style.background='linear-gradient(135deg,#ffb6ff,#7b2cbf)';hearts(40);typeWriter(finalLetter);replay.style.display='inline-block';},800);}});});
+replay.addEventListener('click',()=>{clicked=0;messageContainer.style.display='none';replay.style.display='none';candles.forEach(c=>c.classList.remove('lit'));document.body.style.background='linear-gradient(135deg, #b57edc, #6a0dad)';});
+</script>
+</body>
+</html>
